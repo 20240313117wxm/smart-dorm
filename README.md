@@ -52,9 +52,13 @@ docs/
 
 ![首页](docs/screenshots/01-home.png)
 
-规则编排页（规则条件、启用状态与操作按钮）：
+规则编排页（三条规则的触发条件、启用状态与停用/删除操作）：
 
 ![规则页](docs/screenshots/02-rules.png)
+
+新增规则表单（填写阈值、选择目标设备与动作；阈值为空或超出 0—60℃ 时拦截并给出红字提示）：
+
+![新增规则](docs/screenshots/03-rule-form.png)
 
 ## 六、核心机制说明
 
