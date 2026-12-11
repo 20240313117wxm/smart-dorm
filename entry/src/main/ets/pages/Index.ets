@@ -19,12 +19,21 @@ struct Index {
   private persistence: PersistenceService = new PersistenceService()
 
   async aboutToAppear(): Promise<void> {
+    await this.loadData()
+  }
+
+  // 页面重新可见时刷新（从规则页返回后让新的规则立即生效）
+  onPageShow(): void {
+    this.loadData()
+  }
+
+  private async loadData(): Promise<void> {
     await this.persistence.init(getContext(this) as common.UIAbilityContext)
     const data: AppData = await this.persistence.load()
     this.devices = data.devices
     this.rules = data.rules
     this.env = data.lastEnv
-    // 启动后按已有规则联动一次
+    // 启动或返回本页后按已有规则联动一次
     this.applyRules()
   }
 
